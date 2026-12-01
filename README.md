@@ -6,6 +6,7 @@
 
 ```bash
 brew install stow
+brew install jq                             # Claude Code 状态栏脚本依赖
 brew install --cask font-maple-mono-nf-cn   # Ghostty 使用的字体
 ```
 
@@ -15,6 +16,9 @@ brew install --cask font-maple-mono-nf-cn   # Ghostty 使用的字体
 
 ```text
 .
+├── claude/                    # Claude Code 状态栏
+│   └── .claude/
+│       └── statusline.sh      # ~/.claude/statusline.sh
 ├── ghostty/                   # Ghostty 终端
 │   └── .config/
 │       └── ghostty/
@@ -24,6 +28,8 @@ brew install --cask font-maple-mono-nf-cn   # Ghostty 使用的字体
         └── starship.toml      # ~/.config/starship.toml
 ```
 
+> `claude` 包只包含状态栏脚本本身；`~/.claude/settings.json`（含 API Token 等敏感信息）不纳入仓库。状态栏需在该文件中启用：`"statusLine": { "type": "command", "command": "~/.claude/statusline.sh" }`。
+
 部署后，`~/.config/starship.toml` 是指向仓库内真实文件的符号链接，程序读取时透明无感知。
 
 ## 新机器初始化
@@ -31,7 +37,7 @@ brew install --cask font-maple-mono-nf-cn   # Ghostty 使用的字体
 ```bash
 git clone https://github.com/ultravires/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow starship ghostty
+stow starship ghostty claude
 ```
 
 > 仓库固定克隆到 `~/dotfiles`。stow 的默认目标目录是仓库的上级目录（即 `~`），因此无需额外指定 `--target`。
